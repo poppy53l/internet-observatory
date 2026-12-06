@@ -1,0 +1,92 @@
+# Population for the first snapshot.
+#
+# One domain per line. Blank lines and comments are ignored. The list mixes
+# Spanish public universities, public administrations, and critical private
+# services so that the snapshot has a stable, explainable population.
+#
+# Rules: keep the list frozen between snapshots. If it changes, say so in the
+# methodology note and in the report.
+
+# --- Public universities ---------------------------------------------------
+upct.es
+um.es
+us.es
+ucm.es
+ub.edu
+upv.es
+uv.es
+ugr.es
+unizar.es
+uva.es
+usal.es
+uniovi.es
+ehu.eus
+upm.es
+upc.edu
+uoc.edu
+uned.es
+urjc.es
+uah.es
+uc3m.es
+ull.es
+ulpgc.es
+udc.es
+usc.es
+uib.es
+uam.es
+unex.es
+uclm.es
+upf.edu
+uji.es
+uma.es
+uco.es
+uhu.es
+unican.es
+uab.cat
+udl.cat
+urv.cat
+upo.es
+ubu.es
+unirioja.es
+uvigo.gal
+unav.edu
+deusto.es
+udg.edu
+unavarra.es
+unileon.es
+
+# --- Public administrations ------------------------------------------------
+administracion.gob.es
+sede.gob.es
+aeat.es
+dgt.es
+seg-social.es
+sepe.es
+guardiacivil.es
+policia.es
+
+# --- Critical private services --------------------------------------------
+telefonica.com
+movistar.es
+santander.com
+bbva.es
+caixabank.es
+bankinter.com
+iberdrola.com
+endesa.com
+naturgy.com
+repsol.com
+renfe.com
+correos.es
+adif.es
+aena.es
+mercadona.es
+inditex.com
+elcorteingles.es
+amazon.es
+idealista.com
+wallapop.com
+glovoapp.com
+cabify.com
+vodafone.es
+orange.es

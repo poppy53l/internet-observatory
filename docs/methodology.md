@@ -1,0 +1,135 @@
+# Methodology
+
+This note defines exactly what a snapshot measures, how the score is computed,
+and where the conclusions stop. It is written so that a reader can reproduce a
+snapshot and disagree with it in specific terms.
+
+## 1. Population
+
+The population lives in `data/domains.txt`, one domain per line. It mixes three
+groups:
+
+- **Public universities** — the Spanish public university system.
+- **Public administrations** — central government portals and agencies.
+- **Critical private services** — banks, utilities, telecoms, transport, retail.
+
+The list is **frozen between snapshots**. Adding or removing domains breaks
+comparability, so any change must be stated in the report of the edition in
+which it happens. Domains are lower-cased, stripped of a trailing dot, and
+de-duplicated before collection.
+
+This is a **convenience sample, not a random sample**. It is chosen to be
+recognisable and stable, not to estimate a national average. Statements about
+the population are statements about these domains only.
+
+## 2. Collection
+
+All queries go to a DNS-over-HTTPS JSON endpoint, by default
+`https://cloudflare-dns.com/dns-query`, at the timestamp recorded in the
+snapshot metadata. DoH is used because it is a single, cacheable HTTP request
+per record and because it avoids depending on the local resolver configuration.
+
+Queries per domain:
+
+| Purpose | Name | Type |
+|---|---|---|
+| SPF | `<domain>` | `TXT` |
+| DMARC | `_dmarc.<domain>` | `TXT` |
+| DKIM | `<selector>._domainkey.<domain>` | `TXT` (10 selectors) |
+| MX | `<domain>` | `MX` |
+
+Tested DKIM selectors: `default`, `google`, `selector1`, `selector2`, `k1`,
+`s1`, `s2`, `mail`, `dkim`, `smtp`.
+
+Every response is cached under a hash of `endpoint | type | name`. The cache is
+also archived in `records.json`, so a snapshot can be re-rendered without the
+network. Transport failures are recorded as an explicit error on the domain
+rather than being silently treated as "record missing".
+
+CNAME chains are followed by the resolver; only answers of the requested type
+are kept. Both `NOERROR` with no answer (NODATA) and `NXDOMAIN` are treated as
+"no record of this type", with `NXDOMAIN` visible in `records.json`.
+
+## 3. Parsing rules
+
+### SPF
+
+- Records are selected by the case-insensitive prefix `v=spf1`.
+- More than one such record is a permanent error (`permerror`) and scores as
+  `invalid`.
+- The policy is taken from the **last** `all` term, honouring its qualifier:
+  `-` → `fail`, `~` → `softfail`, `?` → `neutral`, `+` or none → `pass`.
+  If there is no `all` term, the policy is `neutral` (the RFC default).
+- The lookup count counts `include`, `a`, `mx`, `ptr`, `exists`, and
+  `redirect=`. It does not resolve the included records: RFC 7208 limits the
+  total, but counting nested lookups would require a full evaluator.
+
+### DMARC
+
+- Records are selected by the case-insensitive prefix `v=DMARC1`.
+- Tags are parsed as `key=value` pairs separated by `;`. `p=` is required; a
+  record without a valid `p=` is `invalid`.
+- `pct=` defaults to 100 and is clamped to 0–100.
+- `rua` is recorded as a boolean: whether aggregate reporting is configured.
+
+### DKIM
+
+- A selector is "found" if any TXT record at `<selector>._domainkey.<domain>`
+  starts with `v=DKIM1` or contains a `p=` tag.
+- A selector is "revoked" if its `p=` value is empty.
+- Selectors are **not enumerable**. The fixed list is a heuristic, and the
+  report says so.
+
+### MX
+
+- Preference/host pairs are counted. A null MX (`0 .`) marks the domain as
+  explicitly not accepting mail and loses the MX component.
+
+## 4. Scoring
+
+The score is a fixed, additive rubric. It is a communication device: the
+components in `results.csv` are the actual measurements.
+
+| Component | Condition | Points |
+|---|---|---|
+| SPF | `fail` | 25 |
+| SPF | `softfail` | 18 |
+| SPF | `neutral` | 8 |
+| SPF | `pass`, `invalid`, `missing` | 0 |
+| DMARC | `reject` | 35 |
+| DMARC | `quarantine` | 22 |
+| DMARC | `none` | 8 |
+| DMARC | `invalid`, `missing` | 0 |
+| DMARC | partial enforcement | scaled by `pct/100` |
+| DKIM | at least one key published | 25 |
+| DKIM | only revoked keys | 5 |
+| MX | usable MX present | 15 |
+| SPF | more than 10 DNS lookups | −5 |
+
+Grades: A ≥ 90, B ≥ 75, C ≥ 55, D ≥ 30, F < 30.
+
+Why these weights: DMARC carries the most because it is the only signal that
+tells a receiver what to do with unauthenticated mail. SPF and DKIM are the
+mechanisms DMARC aligns against. MX is operational rather than security and is
+weighted accordingly.
+
+## 5. Limitations
+
+1. **Published policy is not enforcement.** A `p=reject` record is a published
+   instruction. Whether the domain's mail actually authenticates is not tested.
+2. **DKIM coverage is partial by construction.** See above.
+3. **No second vantage point.** Resolver-specific answers are not compared.
+4. **No sending tests.** No mail is sent; no reputation or deliverability data
+   is collected.
+5. **No temporal claim from one snapshot.** A single snapshot is a baseline.
+   Trends require at least two editions taken with the same population and
+   method.
+6. **Scores compress.** Two domains can share a score with different problems;
+   read the columns.
+
+## 6. Citing a snapshot
+
+Cite the repository, the snapshot date, the population size, and the resolver:
+
+> Internet Observatory, email authentication snapshot of 2026-12-06, N domains,
+> collected over DNS-over-HTTPS from Cloudflare.
