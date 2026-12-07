@@ -16,6 +16,7 @@ from .score import score_domain
 
 CSV_COLUMNS = (
     "domain",
+    "group",
     "grade",
     "score",
     "spf_policy",
@@ -32,6 +33,13 @@ CSV_COLUMNS = (
 
 _BOOL_COLUMNS = frozenset({"dmarc_rua", "dkim_revoked", "null_mx"})
 
+GROUP_FILE_KEYS = frozenset({"description", "groups"})
+GROUP_KEYS = frozenset({"name", "domains"})
+
+
+class GroupError(ValueError):
+    """Raised when the group file does not describe the population exactly."""
+
 
 def read_population(path: Path) -> list[str]:
     """Read, normalise, de-duplicate, and sort a domain population file."""
@@ -41,6 +49,72 @@ def read_population(path: Path) -> list[str]:
         if entry:
             domains.append(entry)
     return sorted(dict.fromkeys(domains))
+
+
+def read_groups(path: Path, population: Sequence[str]) -> dict[str, str]:
+    """Read the domain-to-group mapping and check it covers the population.
+
+    The mapping is part of the snapshot input, not a report-time guess. A
+    missing, duplicated, or unknown domain is an error, so the committed groups
+    cannot drift away from the committed population without a test failing.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise GroupError(f"{path}: invalid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise GroupError(f"{path}: expected a JSON object")
+
+    unknown_keys = set(data) - GROUP_FILE_KEYS
+    if unknown_keys:
+        raise GroupError(f"{path}: unknown key(s): {', '.join(sorted(unknown_keys))}")
+
+    groups = data.get("groups")
+    if not isinstance(groups, list) or not groups:
+        raise GroupError(f"{path}: 'groups' must be a non-empty array")
+
+    mapping: dict[str, str] = {}
+    names: set[str] = set()
+    for index, group in enumerate(groups):
+        where = f"{path}: groups[{index}]"
+        if not isinstance(group, dict):
+            raise GroupError(f"{where}: expected an object")
+        extra = set(group) - GROUP_KEYS
+        if extra:
+            raise GroupError(f"{where}: unknown key(s): {', '.join(sorted(extra))}")
+
+        name = group.get("name")
+        domains = group.get("domains")
+        if not isinstance(name, str) or not name.strip():
+            raise GroupError(f"{where}: 'name' must be a non-empty string")
+        if name in names:
+            raise GroupError(f"{where}: duplicate group name {name!r}")
+        names.add(name)
+
+        if not isinstance(domains, list) or not domains:
+            raise GroupError(f"{where}: 'domains' must be a non-empty array")
+        for raw in domains:
+            if not isinstance(raw, str):
+                raise GroupError(f"{where}: every domain must be a string")
+            domain = raw.strip().lower().rstrip(".")
+            if not domain:
+                raise GroupError(f"{where}: empty domain")
+            if domain in mapping:
+                raise GroupError(f"{where}: {domain} already belongs to {mapping[domain]!r}")
+            mapping[domain] = name
+
+    expected = set(population)
+    missing = sorted(expected - set(mapping))
+    unknown_domains = sorted(set(mapping) - expected)
+    if missing:
+        preview = ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else "")
+        raise GroupError(f"{path}: {len(missing)} population domain(s) have no group: {preview}")
+    if unknown_domains:
+        preview = ", ".join(unknown_domains[:5]) + (" ..." if len(unknown_domains) > 5 else "")
+        raise GroupError(
+            f"{path}: {len(unknown_domains)} grouped domain(s) are not in the population: {preview}"
+        )
+    return mapping
 
 
 def _collect(domain: str, fetch: Fetcher) -> tuple[dict[str, Any], list[Answer]]:
@@ -57,12 +131,15 @@ def build_snapshot(
     fetch: Fetcher,
     meta: dict[str, Any],
     *,
+    groups: dict[str, str] | None = None,
     workers: int = 1,
 ) -> dict[str, Any]:
     """Collect and score every domain, sorted so the output is deterministic."""
 
     def run(domain: str) -> tuple[dict[str, Any], list[Answer]]:
-        return _collect(domain, fetch)
+        record, answers = _collect(domain, fetch)
+        record["group"] = groups[domain] if groups is not None else ""
+        return record, answers
 
     if workers > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:

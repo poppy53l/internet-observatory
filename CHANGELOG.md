@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Wilson 95% intervals for every share in the report and for the grade
+  distribution. With 78 domains, the `p=reject` share is 27/78 (35%; 95% CI
+  25–46%), which is a more honest headline than a bare percentage.
+- A validated population grouping in `data/groups.json`, with 46 universities,
+  8 public administrations, and 24 critical services. The group breakdown shows
+  that the aggregate hides a large split: critical services are at 71%
+  `p=reject`, universities at 20%, and public administrations at 12%.
+- `GroupError` and strict validation: every population domain must appear in
+  exactly one group, with no duplicates or unknown domains.
+- A `group` column in `results.csv` and a group breakdown in `report.md`.
+- `tests/test_stats.py` and group-file tests.
+
+### Changed
+
+- The README title and claim are scoped to the 78 named domains. The previous
+  title asked a question about "Spanish institutions" that a convenience sample
+  cannot answer.
+- The report leads with proportions and intervals instead of the mean rubric
+  score. The score is explicitly demoted to a communication device, not a
+  ranking.
+- The domain table is sorted by group and domain, not by score, so it no longer
+  reads as a league table.
+- The "Public universities" group is now "Universities": the list contains three
+  private universities, so the old label was wrong. The "Critical private
+  services" group is now "Critical services", because it includes state-owned
+  operators.
+- The report header distinguishes the collection tool version from the renderer
+  version, and the footer records the renderer.
+- The roadmap now puts uncertainty and scope in v0.2 and the second snapshot in
+  v0.3.
+
+### Fixed
+
+- The report no longer presents percentages without denominators, intervals, or
+  a statement of what population they describe.
+- The committed snapshot is re-rendered from the same raw DNS answers; only
+  derived fields and report formatting changed.
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- First email-authentication snapshot of 78 domains: SPF, DMARC, DKIM, and MX
+  over DNS-over-HTTPS, with raw answers archived in `records.json`.
+- The published 0–100 rubric, deterministic artifacts, and an offline test suite.

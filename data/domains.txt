@@ -1,13 +1,13 @@
 # Population for the first snapshot.
 #
 # One domain per line. Blank lines and comments are ignored. The list mixes
-# Spanish public universities, public administrations, and critical private
-# services so that the snapshot has a stable, explainable population.
+# Spanish universities, public administrations, and critical services so that
+# the snapshot has a stable, explainable population.
 #
 # Rules: keep the list frozen between snapshots. If it changes, say so in the
 # methodology note and in the report.
 
-# --- Public universities ---------------------------------------------------
+# --- Universities ----------------------------------------------------------
 upct.es
 um.es
 us.es
@@ -65,7 +65,7 @@ sepe.es
 guardiacivil.es
 policia.es
 
-# --- Critical private services --------------------------------------------
+# --- Critical services -----------------------------------------------------
 telefonica.com
 movistar.es
 santander.com

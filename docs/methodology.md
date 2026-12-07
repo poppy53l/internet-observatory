@@ -6,21 +6,28 @@ snapshot and disagree with it in specific terms.
 
 ## 1. Population
 
-The population lives in `data/domains.txt`, one domain per line. It mixes three
-groups:
+The population lives in `data/domains.txt`, one domain per line. It is split
+into three groups in `data/groups.json`:
 
-- **Public universities** — the Spanish public university system.
-- **Public administrations** — central government portals and agencies.
-- **Critical private services** — banks, utilities, telecoms, transport, retail.
+- **Universities** — 43 public universities and three private universities
+  (`deusto.es`, `unav.edu`, `uoc.edu`). The group is labelled "Universities"
+  rather than "public universities" because the list is not purely public.
+- **Public administrations** — eight central government portals and agencies.
+- **Critical services** — 24 banks, utilities, telecoms, transport, retail, and
+  delivery services, including state-owned operators (`adif.es`, `aena.es`,
+  `correos.es`, `renfe.com`). The group is not labelled "private" because part of
+  it is publicly owned.
 
-The list is **frozen between snapshots**. Adding or removing domains breaks
-comparability, so any change must be stated in the report of the edition in
-which it happens. Domains are lower-cased, stripped of a trailing dot, and
-de-duplicated before collection.
+The group file is validated against the population on every run: every domain
+must appear once and only once. The population and the grouping are both
+**frozen between snapshots**. Adding or removing domains breaks comparability, so
+any change must be stated in the report of the edition in which it happens.
+Domains are lower-cased, stripped of a trailing dot, and de-duplicated before
+collection.
 
 This is a **convenience sample, not a random sample**. It is chosen to be
 recognisable and stable, not to estimate a national average. Statements about
-the population are statements about these domains only.
+the population are statements about these 78 domains only.
 
 ## 2. Collection
 
@@ -113,7 +120,30 @@ tells a receiver what to do with unauthenticated mail. SPF and DKIM are the
 mechanisms DMARC aligns against. MX is operational rather than security and is
 weighted accordingly.
 
-## 5. Limitations
+The score is a communication device, not a ranking. The report's headline claims
+are proportions, not scores; the score is shown for continuity and its components
+stay in `results.csv`. A difference of a few points is not evidence that one
+institution is better than another.
+
+## 5. Uncertainty
+
+Every share in the report is shown as a count, a percentage, and a Wilson 95%
+interval. The interval is the standard binomial score interval; it stays within
+0–100% and behaves sensibly when the count is small.
+
+The interval answers a narrow question: if these domains were a random draw from
+a larger population, how much would a percentage of this size vary? They are not
+a random draw, so the interval is a descriptive measure of binomial variability,
+not a margin of error for Spain. With 78 domains, even a random sample would give
+roughly ±10 points on a share near 35%; the convenience sample adds unknown
+selection bias on top.
+
+Group intervals are wider because the groups are small. The eight public
+administrations, for example, produce an interval that spans tens of points. The
+report shows the interval next to every group share so that a difference between
+groups is not read as settled.
+
+## 6. Limitations
 
 1. **Published policy is not enforcement.** A `p=reject` record is a published
    instruction. Whether the domain's mail actually authenticates is not tested.
@@ -126,10 +156,18 @@ weighted accordingly.
    method.
 6. **Scores compress.** Two domains can share a score with different problems;
    read the columns.
+7. **No national estimate.** The intervals quantify binomial variability but do
+   not remove selection bias. Nothing here estimates Spain as a whole.
+8. **Group sizes are small.** The public-administration group has eight domains,
+   so its interval is wide. Group comparisons are descriptive.
 
-## 6. Citing a snapshot
+## 7. Citing a snapshot
 
-Cite the repository, the snapshot date, the population size, and the resolver:
+Cite the repository, the snapshot date, the population size, the group split, and
+the resolver:
 
-> Internet Observatory, email authentication snapshot of 2026-12-06, N domains,
+> Internet Observatory, email authentication snapshot of 2026-12-06, 78 named
+> domains (46 universities, 8 public administrations, 24 private services),
 > collected over DNS-over-HTTPS from Cloudflare.
+
+The citation describes the fixed list, not a national estimate.

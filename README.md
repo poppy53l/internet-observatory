@@ -1,21 +1,37 @@
-# Do Spanish institutions actually enforce email authentication?
+# How do 78 Spanish domains configure email authentication?
 
-A small, reproducible measurement of how a fixed population of domains configures
-SPF, DMARC, DKIM, and MX — the records that decide whether anyone can forge mail
-from those domains, and whether legitimate mail gets delivered.
+A small, reproducible measurement of how a fixed list of **78 named domains**
+configures SPF, DMARC, DKIM, and MX — the records that decide whether anyone can
+forge mail from those domains, and whether legitimate mail gets delivered.
+
+The list is a convenience sample: 46 universities, 8 public administrations, and
+24 critical services (banks, utilities, telecoms, transport, retail, and delivery,
+including state-owned operators). Every number below describes those domains. It
+is not a random sample and not an estimate for Spain.
 
 This repository is the first module of a longer-running public measurement
 programme. The value is not the tool: it is the **snapshot**, taken at a known
 time against a known population with a published method, so that the next
 snapshot can be compared with it.
 
-**What this is not:** an audit, a security assessment of any organisation, or a
-claim about mail that was actually sent. It reads public DNS records and nothing
-else.
+**What this is not:** an audit, a security assessment of any organisation, a
+national estimate, or a claim about mail that was actually sent. It reads public
+DNS records and nothing else.
 
 The first snapshot is committed in [`data/2026-12-06/`](data/2026-12-06/):
-78 domains, mean score 73.7/100, 35% at `p=reject`, 26 domains still in
-monitor-only mode (`p=none`), and four with no DMARC record at all.
+
+- **27 of 78** domains (35%; 95% CI 25–46%) publish `p=reject`.
+- **26** are still in monitor-only mode (`p=none`) and **4** have no DMARC record.
+- **54 of 78** (69%; 95% CI 58–78%) end their SPF record in `-all`.
+- **55 of 78** (71%; 95% CI 60–79%) publish a DKIM key among the 10 selectors tested.
+- **73 of 78** (94%; 95% CI 86–97%) have a usable MX.
+
+The aggregate hides a split: critical services are at 71% `p=reject` (17/24),
+universities at 20% (9/46), and public administrations at 12% (1/8). The
+intervals are wide, especially for the 8 administrations.
+
+The mean rubric score is 73.7/100. The score is a communication device, not a
+ranking; the headline shares above do not depend on it.
 
 ## What it measures
 
@@ -41,6 +57,11 @@ and published, so anyone can recompute it from `results.csv`:
 
 Grades: A ≥ 90, B ≥ 75, C ≥ 55, D ≥ 30, F < 30.
 
+The score is not the headline. It compresses four independent signals into one
+number, and the weights are a choice. The report leads with the individual
+proportions and their intervals; `results.csv` keeps the components, and the
+domain table is sorted by group and domain rather than by score.
+
 ## Quickstart
 
 Python 3.11+ and nothing else. The tool has **no runtime dependencies**: HTTP is
@@ -63,6 +84,11 @@ observatory snapshot
 A full run is 78 domains × 13 queries = 1,014 DNS lookups. With the default six
 workers it takes well under a minute on a normal connection.
 
+`observatory snapshot` validates [`data/groups.json`](data/groups.json) against
+[`data/domains.txt`](data/domains.txt) before collecting. Every domain must
+belong to exactly one group, so the group breakdown in the report cannot drift
+away from the population.
+
 ## Output
 
 `observatory snapshot` writes three files into `data/<YYYY-MM-DD>/`:
@@ -70,8 +96,8 @@ workers it takes well under a minute on a normal connection.
 | File | Contents |
 |---|---|
 | `records.json` | Snapshot metadata, every raw DNS answer, and the scored records |
-| `results.csv` | One row per domain, the scored table used for analysis |
-| `report.md` | Generated report: headline numbers, findings, and the full table |
+| `results.csv` | One row per domain, including its group and scored components |
+| `report.md` | Generated report: headline shares with 95% intervals, findings, group breakdown, and the full table |
 
 The report is generated from the data, never edited by hand. To re-render a
 snapshot offline, run the same command with `--offline` and the cache intact.
@@ -86,6 +112,8 @@ observatory report --snapshot data/2026-12-06          # re-render from records.
 
 - Every DNS response is cached in `.cache/doh/` and archived in `records.json`.
 - The population file is frozen between snapshots; changes are documented.
+- The group mapping is frozen with the population and validated against it, so a
+  domain cannot silently lose its group.
 - Output ordering is deterministic: domains and raw answers are sorted.
 - The resolver endpoint and the exact timestamp are stored in the snapshot
   metadata.
@@ -98,7 +126,8 @@ src/observatory/
   doh.py        DNS-over-HTTPS client and on-disk cache
   checks.py     SPF, DMARC, DKIM, and MX parsing (pure functions)
   score.py      The published 0-100 rubric
-  snapshot.py   Collection, scoring, and artifact writing
+  stats.py      Wilson intervals for the reported shares
+  snapshot.py   Collection, scoring, grouping, and artifact writing
   report.py     Markdown report generation
   cli.py        `observatory snapshot` and `observatory check`
 ```
@@ -115,17 +144,25 @@ are tested directly. CI runs lint, format checks, and the full suite on Python
   domain signs its mail; it proves the domain has published a policy.
 - **One vantage point.** Answers come from one public resolver at one moment.
   Split-horizon DNS and resolver-dependent behaviour are out of scope.
+- **The intervals are not a national margin of error.** The population is a
+  convenience sample. Wilson intervals describe binomial variability for a list
+  of this size; they do not make the list random.
+- **Groups are small.** Public administrations are 8 domains, so their interval
+  spans tens of points. Group differences are descriptive, not settled.
 - **No DNSSEC, no BGP, no TLS.** Those are later modules of the programme.
 - **Scores are a summary, not a verdict.** They compress four independent
-  signals into one number on purpose; `results.csv` keeps the components.
+  signals into one number on purpose; the headline does not use the score, and
+  `results.csv` keeps the components.
 
 ## Roadmap
 
-1. **v0.1** — email authentication snapshot (this release).
-2. **v0.2** — second snapshot and a diff report: what changed between editions.
-3. **v0.3** — DNSSEC validation coverage for the same population.
-4. **v0.4** — RPKI ROA coverage for the ASNs that host the population.
-5. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
+1. **v0.1** — first email authentication snapshot.
+2. **v0.2** — uncertainty intervals, a validated group breakdown, and a scope
+   reframed from "Spanish institutions" to the 78 named domains (this release).
+3. **v0.3** — second snapshot and a diff report: what changed between editions.
+4. **v0.4** — DNSSEC validation coverage for the same population.
+5. **v0.5** — RPKI ROA coverage for the ASNs that host the population.
+6. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
    and a methodology note detailed enough to be cited.
 
 ## License

@@ -14,7 +14,14 @@ from .checks import COMMON_DKIM_SELECTORS, collect_domain
 from .doh import DEFAULT_ENDPOINT, DohClient
 from .report import render
 from .score import score_domain
-from .snapshot import build_snapshot, read_population, total_failure, write_snapshot
+from .snapshot import (
+    GroupError,
+    build_snapshot,
+    read_groups,
+    read_population,
+    total_failure,
+    write_snapshot,
+)
 
 
 def _add_network_options(parser: argparse.ArgumentParser) -> None:
@@ -40,11 +47,20 @@ def _add_network_options(parser: argparse.ArgumentParser) -> None:
 
 def _snapshot(args: argparse.Namespace) -> int:
     population = read_population(args.domains)
-    if args.limit:
-        population = population[: args.limit]
     if not population:
         print(f"no domains in {args.domains}", file=sys.stderr)
         return 2
+
+    groups = None
+    if args.groups is not None:
+        try:
+            groups = read_groups(args.groups, population)
+        except GroupError as exc:
+            print(exc, file=sys.stderr)
+            return 2
+
+    if args.limit:
+        population = population[: args.limit]
 
     today = args.date or datetime.now(UTC).strftime("%Y-%m-%d")
     out_dir = args.out or Path("data") / today
@@ -55,6 +71,8 @@ def _snapshot(args: argparse.Namespace) -> int:
         "population_size": len(population),
         "dkim_selectors_tested": len(COMMON_DKIM_SELECTORS),
         "offline": bool(args.offline),
+        "grouped": groups is not None,
+        "group_order": list(dict.fromkeys(groups.values())) if groups else [],
     }
 
     client = DohClient(
@@ -65,7 +83,7 @@ def _snapshot(args: argparse.Namespace) -> int:
         ca_bundle=args.ca_bundle,
     )
     print(f"querying {len(population)} domains via {args.endpoint} ({args.workers} workers)")
-    snapshot = build_snapshot(population, client.query, meta, workers=args.workers)
+    snapshot = build_snapshot(population, client.query, meta, groups=groups, workers=args.workers)
 
     if total_failure(snapshot["results"]):
         first_error = snapshot["results"][0]["errors"]
@@ -130,6 +148,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     snapshot = subparsers.add_parser("snapshot", help="collect a snapshot of the population")
     snapshot.add_argument("--domains", type=Path, default=Path("data/domains.txt"))
+    snapshot.add_argument(
+        "--groups",
+        type=Path,
+        default=Path("data/groups.json"),
+        help="domain-to-group mapping, validated against the population",
+    )
     snapshot.add_argument("--out", type=Path, default=None, help="output directory")
     snapshot.add_argument("--date", default=None, help="snapshot date (YYYY-MM-DD)")
     snapshot.add_argument("--limit", type=int, default=None, help="first N domains only")

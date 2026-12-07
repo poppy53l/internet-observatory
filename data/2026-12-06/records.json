@@ -5,7 +5,13 @@
     "tool_version": "0.1.0",
     "population_size": 78,
     "dkim_selectors_tested": 10,
-    "offline": false
+    "offline": false,
+    "grouped": true,
+    "group_order": [
+      "Universities",
+      "Public administrations",
+      "Critical services"
+    ]
   },
   "raw": {
     "MX adif.es": {
@@ -8953,7 +8959,8 @@
       "null_mx": false,
       "errors": "",
       "score": 93,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "administracion.gob.es",
@@ -8970,7 +8977,8 @@
       "null_mx": false,
       "errors": "",
       "score": 18,
-      "grade": "F"
+      "grade": "F",
+      "group": "Public administrations"
     },
     {
       "domain": "aeat.es",
@@ -8987,7 +8995,8 @@
       "null_mx": false,
       "errors": "",
       "score": 23,
-      "grade": "F"
+      "grade": "F",
+      "group": "Public administrations"
     },
     {
       "domain": "aena.es",
@@ -9004,7 +9013,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "amazon.es",
@@ -9021,7 +9031,8 @@
       "null_mx": false,
       "errors": "",
       "score": 62,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "bankinter.com",
@@ -9038,7 +9049,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "bbva.es",
@@ -9055,7 +9067,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "cabify.com",
@@ -9072,7 +9085,8 @@
       "null_mx": false,
       "errors": "",
       "score": 93,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "caixabank.es",
@@ -9089,7 +9103,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "correos.es",
@@ -9106,7 +9121,8 @@
       "null_mx": false,
       "errors": "",
       "score": 53,
-      "grade": "D"
+      "grade": "D",
+      "group": "Critical services"
     },
     {
       "domain": "deusto.es",
@@ -9123,7 +9139,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "dgt.es",
@@ -9140,7 +9157,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Public administrations"
     },
     {
       "domain": "ehu.eus",
@@ -9157,7 +9175,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "elcorteingles.es",
@@ -9174,7 +9193,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "endesa.com",
@@ -9191,7 +9211,8 @@
       "null_mx": false,
       "errors": "",
       "score": 60,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "glovoapp.com",
@@ -9208,7 +9229,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "guardiacivil.es",
@@ -9225,7 +9247,8 @@
       "null_mx": false,
       "errors": "",
       "score": 41,
-      "grade": "D"
+      "grade": "D",
+      "group": "Public administrations"
     },
     {
       "domain": "iberdrola.com",
@@ -9242,7 +9265,8 @@
       "null_mx": false,
       "errors": "",
       "score": 58,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "idealista.com",
@@ -9259,7 +9283,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "inditex.com",
@@ -9276,7 +9301,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "mercadona.es",
@@ -9293,7 +9319,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "movistar.es",
@@ -9310,7 +9337,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "naturgy.com",
@@ -9327,7 +9355,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "orange.es",
@@ -9344,7 +9373,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "policia.es",
@@ -9361,7 +9391,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Public administrations"
     },
     {
       "domain": "renfe.com",
@@ -9378,7 +9409,8 @@
       "null_mx": false,
       "errors": "",
       "score": 60,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "repsol.com",
@@ -9395,7 +9427,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "santander.com",
@@ -9412,7 +9445,8 @@
       "null_mx": false,
       "errors": "",
       "score": 75,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     },
     {
       "domain": "sede.gob.es",
@@ -9429,7 +9463,8 @@
       "null_mx": false,
       "errors": "",
       "score": 18,
-      "grade": "F"
+      "grade": "F",
+      "group": "Public administrations"
     },
     {
       "domain": "seg-social.es",
@@ -9446,7 +9481,8 @@
       "null_mx": false,
       "errors": "",
       "score": 55,
-      "grade": "C"
+      "grade": "C",
+      "group": "Public administrations"
     },
     {
       "domain": "sepe.es",
@@ -9463,7 +9499,8 @@
       "null_mx": false,
       "errors": "",
       "score": 66,
-      "grade": "C"
+      "grade": "C",
+      "group": "Public administrations"
     },
     {
       "domain": "telefonica.com",
@@ -9480,7 +9517,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Critical services"
     },
     {
       "domain": "uab.cat",
@@ -9497,7 +9535,8 @@
       "null_mx": false,
       "errors": "",
       "score": 80,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "uah.es",
@@ -9514,7 +9553,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uam.es",
@@ -9531,7 +9571,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "ub.edu",
@@ -9548,7 +9589,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "ubu.es",
@@ -9565,7 +9607,8 @@
       "null_mx": false,
       "errors": "",
       "score": 40,
-      "grade": "D"
+      "grade": "D",
+      "group": "Universities"
     },
     {
       "domain": "uc3m.es",
@@ -9582,7 +9625,8 @@
       "null_mx": false,
       "errors": "",
       "score": 56,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uclm.es",
@@ -9599,7 +9643,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "ucm.es",
@@ -9616,7 +9661,8 @@
       "null_mx": false,
       "errors": "",
       "score": 80,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "uco.es",
@@ -9633,7 +9679,8 @@
       "null_mx": false,
       "errors": "",
       "score": 66,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "udc.es",
@@ -9650,7 +9697,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "udg.edu",
@@ -9667,7 +9715,8 @@
       "null_mx": false,
       "errors": "",
       "score": 66,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "udl.cat",
@@ -9684,7 +9733,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "ugr.es",
@@ -9701,7 +9751,8 @@
       "null_mx": false,
       "errors": "",
       "score": 48,
-      "grade": "D"
+      "grade": "D",
+      "group": "Universities"
     },
     {
       "domain": "uhu.es",
@@ -9718,7 +9769,8 @@
       "null_mx": false,
       "errors": "",
       "score": 62,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uib.es",
@@ -9735,7 +9787,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "uji.es",
@@ -9752,7 +9805,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "ull.es",
@@ -9769,7 +9823,8 @@
       "null_mx": false,
       "errors": "",
       "score": 66,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "ulpgc.es",
@@ -9786,7 +9841,8 @@
       "null_mx": false,
       "errors": "",
       "score": 93,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "um.es",
@@ -9803,7 +9859,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uma.es",
@@ -9820,7 +9877,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "unav.edu",
@@ -9837,7 +9895,8 @@
       "null_mx": false,
       "errors": "",
       "score": 78,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "unavarra.es",
@@ -9854,7 +9913,8 @@
       "null_mx": false,
       "errors": "",
       "score": 48,
-      "grade": "D"
+      "grade": "D",
+      "group": "Universities"
     },
     {
       "domain": "uned.es",
@@ -9871,7 +9931,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "unex.es",
@@ -9888,7 +9949,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "unican.es",
@@ -9905,7 +9967,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "unileon.es",
@@ -9922,7 +9985,8 @@
       "null_mx": false,
       "errors": "",
       "score": 60,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uniovi.es",
@@ -9939,7 +10003,8 @@
       "null_mx": false,
       "errors": "",
       "score": 48,
-      "grade": "D"
+      "grade": "D",
+      "group": "Universities"
     },
     {
       "domain": "unirioja.es",
@@ -9956,7 +10021,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "unizar.es",
@@ -9973,7 +10039,8 @@
       "null_mx": false,
       "errors": "",
       "score": 80,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "uoc.edu",
@@ -9990,7 +10057,8 @@
       "null_mx": false,
       "errors": "",
       "score": 66,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "upc.edu",
@@ -10007,7 +10075,8 @@
       "null_mx": false,
       "errors": "",
       "score": 48,
-      "grade": "D"
+      "grade": "D",
+      "group": "Universities"
     },
     {
       "domain": "upct.es",
@@ -10024,7 +10093,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "upf.edu",
@@ -10041,7 +10111,8 @@
       "null_mx": false,
       "errors": "",
       "score": 93,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "upm.es",
@@ -10058,7 +10129,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "upo.es",
@@ -10075,7 +10147,8 @@
       "null_mx": false,
       "errors": "",
       "score": 62,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "upv.es",
@@ -10092,7 +10165,8 @@
       "null_mx": false,
       "errors": "",
       "score": 80,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "urjc.es",
@@ -10109,7 +10183,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "urv.cat",
@@ -10126,7 +10201,8 @@
       "null_mx": false,
       "errors": "",
       "score": 76,
-      "grade": "B"
+      "grade": "B",
+      "group": "Universities"
     },
     {
       "domain": "us.es",
@@ -10143,7 +10219,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "usal.es",
@@ -10160,7 +10237,8 @@
       "null_mx": false,
       "errors": "",
       "score": 93,
-      "grade": "A"
+      "grade": "A",
+      "group": "Universities"
     },
     {
       "domain": "usc.es",
@@ -10177,7 +10255,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uv.es",
@@ -10194,7 +10273,8 @@
       "null_mx": false,
       "errors": "",
       "score": 62,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uva.es",
@@ -10211,7 +10291,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "uvigo.gal",
@@ -10228,7 +10309,8 @@
       "null_mx": false,
       "errors": "",
       "score": 73,
-      "grade": "C"
+      "grade": "C",
+      "group": "Universities"
     },
     {
       "domain": "vodafone.es",
@@ -10245,7 +10327,8 @@
       "null_mx": false,
       "errors": "",
       "score": 100,
-      "grade": "A"
+      "grade": "A",
+      "group": "Critical services"
     },
     {
       "domain": "wallapop.com",
@@ -10262,7 +10345,8 @@
       "null_mx": false,
       "errors": "",
       "score": 87,
-      "grade": "B"
+      "grade": "B",
+      "group": "Critical services"
     }
   ]
 }

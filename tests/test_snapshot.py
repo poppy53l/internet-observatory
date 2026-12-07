@@ -2,11 +2,17 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
 
 from observatory.doh import Answer
 from observatory.report import render
 from observatory.snapshot import (
+    GroupError,
     build_snapshot,
+    read_groups,
     read_population,
     total_failure,
     write_snapshot,
@@ -53,6 +59,7 @@ def test_write_snapshot_produces_three_artifacts(tmp_path):
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2
     assert rows[0]["domain"] == "bad.example"
+    assert rows[0]["group"] == ""
     assert rows[0]["null_mx"] == "yes"
     assert rows[1]["dkim_revoked"] == "no"
 
@@ -65,13 +72,116 @@ def test_write_snapshot_produces_three_artifacts(tmp_path):
     assert "bad.example" in report
 
 
-def test_report_reports_findings():
+def test_report_reports_findings_with_uncertainty():
     snapshot = build_snapshot(["good.example", "bad.example"], fetch, META)
     report = render(snapshot)
-    assert "No DMARC record (1)" in report
+    assert "No DMARC record \u2014 1/2" in report
+    assert "95% CI" in report
     assert "`bad.example`" in report
-    assert "Mean score" in report
-    assert "50.0 / 100" in report
+    assert "50.0/100" in report
+
+
+def test_build_snapshot_attaches_groups_and_reports_them():
+    meta = {**META, "grouped": True, "group_order": ["Good", "Bad"]}
+    groups = {"bad.example": "Bad", "good.example": "Good"}
+    snapshot = build_snapshot(["bad.example", "good.example"], fetch, meta, groups=groups)
+    assert [row["group"] for row in snapshot["results"]] == ["Bad", "Good"]
+
+    report = render(snapshot)
+    assert "## By population group" in report
+    assert "Sorted by group and domain, not by score" in report
+    assert "| Bad | 1 |" in report
+    assert "| Good | 1 |" in report
+
+
+def test_grouped_csv_contains_the_group_column(tmp_path):
+    groups = {"bad.example": "Bad", "good.example": "Good"}
+    snapshot = build_snapshot(["bad.example", "good.example"], fetch, META, groups=groups)
+    write_snapshot(snapshot, tmp_path)
+    with (tmp_path / "results.csv").open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert [row["group"] for row in rows] == ["Bad", "Good"]
+
+
+def test_read_groups_maps_every_population_domain(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(
+        json.dumps(
+            {
+                "description": "test",
+                "groups": [
+                    {"name": "One", "domains": ["b.example", "a.example"]},
+                    {"name": "Two", "domains": ["c.example"]},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    mapping = read_groups(path, ["a.example", "b.example", "c.example"])
+    assert mapping == {"a.example": "One", "b.example": "One", "c.example": "Two"}
+
+
+def test_read_groups_rejects_a_missing_domain(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(
+        json.dumps({"groups": [{"name": "One", "domains": ["a.example"]}]}),
+        encoding="utf-8",
+    )
+    with pytest.raises(GroupError, match="have no group"):
+        read_groups(path, ["a.example", "b.example"])
+
+
+def test_read_groups_rejects_an_unknown_domain(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(
+        json.dumps({"groups": [{"name": "One", "domains": ["a.example", "x.example"]}]}),
+        encoding="utf-8",
+    )
+    with pytest.raises(GroupError, match="not in the population"):
+        read_groups(path, ["a.example"])
+
+
+def test_read_groups_rejects_a_duplicate_domain(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(
+        json.dumps(
+            {
+                "groups": [
+                    {"name": "One", "domains": ["a.example"]},
+                    {"name": "Two", "domains": ["a.example"]},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(GroupError, match="already belongs to"):
+        read_groups(path, ["a.example"])
+
+
+def test_read_groups_rejects_unknown_keys(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(
+        json.dumps(
+            {
+                "groups": [{"name": "One", "domains": ["a.example"], "weight": 1}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(GroupError, match="unknown key"):
+        read_groups(path, ["a.example"])
+
+
+def test_committed_groups_cover_the_committed_population():
+    root = Path(__file__).resolve().parents[1]
+    population = read_population(root / "data" / "domains.txt")
+    groups = read_groups(root / "data" / "groups.json", population)
+    assert len(population) == 78
+    assert Counter(groups.values()) == {
+        "Universities": 46,
+        "Public administrations": 8,
+        "Critical services": 24,
+    }
 
 
 def test_read_population_deduplicates(tmp_path):
