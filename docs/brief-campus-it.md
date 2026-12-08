@@ -1,4 +1,4 @@
-# 9 of 46 sampled university domains enforce DMARC
+# 9 of 46 sampled university domains publish p=reject
 
 **A one-page brief for campus IT teams.** Prepared 2026-12-08 from the
 [2026-12-06 snapshot](../data/2026-12-06/report.md) and the
@@ -19,8 +19,8 @@ The other 37 split three ways:
 | `p=none` | 22 | 48% |
 | no DMARC record | 1 | 2% |
 
-All 22 domains at `p=none` already publish an aggregate-report address
-(`rua=`). The reports exist. Enforcement does not.
+All 22 domains at `p=none` publish an address for aggregate reports (`rua=`). We
+did not verify whether those reports are received or reviewed.
 
 A same-method re-measurement on 2026-12-08 found no scored change across all 78
 domains and no collection errors: see the
@@ -45,18 +45,22 @@ Universities send mail from many systems: student information systems, the LMS,
 the library, ticketing, faculty tools, mailing lists, CRMs, payment and housing
 providers, and cloud tenants. If any of those send without SPF or DKIM
 alignment, moving to quarantine or reject can block legitimate mail. That is why
-a domain can sit at `p=none` for years while collecting reports.
+a domain can stay at `p=none` while the sender inventory is still incomplete.
 
 ## One recommendation
 
-**Before changing the DMARC policy, inventory the systems that legitimately send
-mail for the university, using the aggregate reports you already receive.**
+**Confirm that aggregate reports are arriving. Use them to identify legitimate
+campus senders and check that their messages pass DMARC through aligned SPF or
+DKIM. Then decide whether a stricter policy is appropriate for the domain.**
 
-Review `rua` reports by source and volume, confirm which senders pass SPF and
-DKIM alignment, fix or retire the ones that do not, and only then move in stages:
-`p=none` → `p=quarantine` with a rising `pct` → `p=reject`. The 22 universities
-at `p=none` with `rua` already have the raw material. The missing step is the
-sender inventory.
+Review `rua` reports by source and volume, and fix or retire any sender that does
+not pass DMARC. A policy is only as safe as the sender inventory behind it.
+
+The current DMARC standard, [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html)
+(May 2026), removed the `pct` tag that older guidance used to ramp enforcement
+gradually. It replaced it with a test-mode flag, `t`, which asks receivers to
+apply one level below the published policy, not to a percentage of messages.
+Either way, the decision rests on the reports.
 
 ## What this measurement can and cannot prove
 
@@ -83,5 +87,7 @@ sender inventory.
 
 ---
 
-*Draft v1, 2026-12-08. No external review yet; feedback is welcome via a GitHub
-issue.*
+*Draft v2, 2026-12-08. Revised after one review by a reader outside the project:
+the report-address claim was narrowed to what DNS can show, the `pct` staging
+advice was replaced with RFC 9989's guidance, and the headline now says
+"publish" rather than "enforce". Feedback is welcome via a GitHub issue.*

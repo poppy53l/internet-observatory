@@ -19,6 +19,14 @@ All notable changes to this project are documented here. The format follows
   published as a reproducibility check, not a trend. The collection logic is the
   same as 2026-12-06; only the tool version and the diff layer changed.
 
+### Changed
+
+- The brief was revised after one review by a reader outside the project. The
+  claim about `rua` was narrowed to what DNS can show (an address is published;
+  receipt and review were not verified), the `pct` staging advice was replaced
+  with the RFC 9989 sender-inventory recommendation, and the headline now says
+  `p=reject` is published rather than enforced. The footer records the revision.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added
