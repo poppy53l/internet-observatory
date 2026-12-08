@@ -21,7 +21,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- The brief was revised after one review by a reader outside the project. The
+- The brief was revised by the author; no external review has taken place. The
   claim about `rua` was narrowed to what DNS can show (an address is published;
   receipt and review were not verified), the `pct` staging advice was replaced
   with the RFC 9989 sender-inventory recommendation, and the headline now says

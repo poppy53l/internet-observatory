@@ -64,8 +64,8 @@ Either way, the decision rests on the reports.
 
 ## What this measurement can and cannot prove
 
-- It measured **public DNS records** at one point in time, from one
-  DNS-over-HTTPS resolver.
+- It measured **public DNS records** on two dates, using one DNS-over-HTTPS
+  resolver.
 - It did **not** send mail, test spoofing, or assess any university's overall
   security.
 - It cannot show that a `p=reject` domain is safe, or that a `p=none` domain has
@@ -87,7 +87,7 @@ Either way, the decision rests on the reports.
 
 ---
 
-*Draft v2, 2026-12-08. Revised after one review by a reader outside the project:
-the report-address claim was narrowed to what DNS can show, the `pct` staging
-advice was replaced with RFC 9989's guidance, and the headline now says
-"publish" rather than "enforce". Feedback is welcome via a GitHub issue.*
+*Draft v2, 2026-12-08. Author revision; no external review. The report-address
+claim was narrowed to what DNS can show, the `pct` staging advice was replaced
+with RFC 9989's guidance, and the headline now says "publish" rather than
+"enforce". Feedback is welcome via a GitHub issue.*

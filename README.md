@@ -1,8 +1,8 @@
 # How do 78 Spanish domains configure email authentication?
 
-A small, reproducible measurement of how a fixed list of **78 named domains**
-configures SPF, DMARC, DKIM, and MX — the records that decide whether anyone can
-forge mail from those domains, and whether legitimate mail gets delivered.
+A reproducible study of public DNS records related to email authentication
+across **78 named domains**. It documents what those domains publish, not how
+receiving mail systems handle messages.
 
 The list is a convenience sample: 46 universities, 8 public administrations, and
 24 critical services (banks, utilities, telecoms, transport, retail, and delivery,
