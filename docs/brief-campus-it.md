@@ -29,7 +29,7 @@ trend.
 
 ## Why students should care
 
-A forged sender is how a phishing email looks like it comes from the university.
+A forged sender is how a phishing email can appear to come from the university.
 With `p=none`, the domain publishes a policy but asks receivers to take no action
 when authentication fails. A message that appears to come from the registrar, a
 dean, the library, or the IT helpdesk can ask for a password, a payment, a copy
