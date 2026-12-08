@@ -30,4 +30,5 @@ jobs:
       - name: Report regenerates identically
         run: |
           observatory report --snapshot data/2026-12-06
+          observatory report --snapshot data/2026-12-08
           git diff --exit-code

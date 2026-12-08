@@ -16,8 +16,8 @@ is not a random sample and not an estimate for Spain.
 
 This repository is the first module of a longer-running public measurement
 programme. The value is not the tool: it is the **snapshot**, taken at a known
-time against a known population with a published method, so that the next
-snapshot can be compared with it.
+time against a known population with a published method, so that later snapshots
+can be compared with it.
 
 **What this is not:** an audit, a security assessment of any organisation, a
 national estimate, or a claim about mail that was actually sent. It reads public
@@ -34,6 +34,13 @@ The first snapshot is committed in [`data/2026-12-06/`](data/2026-12-06/):
 The aggregate hides a split: critical services are at 71% `p=reject` (17/24),
 universities at 20% (9/46), and public administrations at 12% (1/8). The
 intervals are wide, especially for the 8 administrations.
+
+**Second snapshot (2026-12-08).** The same 78 domains were measured again with
+the same method. No scored field, DMARC/SPF policy, or share changed: all 78
+common domains are unchanged and there were no collection errors. The
+[comparison](data/2026-12-08/diff.md) is a reproducibility check two days after
+the first edition, not a trend. The [report](data/2026-12-08/report.md) is
+committed with its raw answers.
 
 The mean rubric score is 73.7/100. The score is a communication device, not a
 ranking; the headline shares above do not depend on it.
@@ -187,10 +194,10 @@ are tested directly. CI runs lint, format checks, and the full suite on Python
 3. **v0.3** — snapshot diff engine: a domain-level comparison of two editions,
    with explicit handling of population changes and policy transitions (this
    release).
-4. **v0.4** — the second snapshot, taken with the v0.3 diff engine, so the
-   change since 2026-12-06 is measured rather than described.
-5. **v0.5** — DNSSEC validation coverage for the same population.
-6. **v0.6** — RPKI ROA coverage for the ASNs that host the population.
+4. **Done (2026-12-08)** — the second snapshot, taken with the v0.3 diff engine.
+   It found no scored changes; it is a reproducibility check, not a trend.
+5. **v0.4** — DNSSEC validation coverage for the same population.
+6. **v0.5** — RPKI ROA coverage for the ASNs that host the population.
 7. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
    and a methodology note detailed enough to be cited.
 

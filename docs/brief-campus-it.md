@@ -1,7 +1,8 @@
 # 9 of 46 sampled university domains enforce DMARC
 
 **A one-page brief for campus IT teams.** Prepared 2026-12-08 from the
-[2026-12-06 snapshot](../data/2026-12-06/report.md).
+[2026-12-06 snapshot](../data/2026-12-06/report.md) and the
+[2026-12-08 re-measurement](../data/2026-12-08/report.md).
 
 ## The finding
 
@@ -20,6 +21,11 @@ The other 37 split three ways:
 
 All 22 domains at `p=none` already publish an aggregate-report address
 (`rua=`). The reports exist. Enforcement does not.
+
+A same-method re-measurement on 2026-12-08 found no scored change across all 78
+domains and no collection errors: see the
+[comparison](../data/2026-12-08/diff.md). That is a reproducibility check, not a
+trend.
 
 ## Why students should care
 
@@ -67,6 +73,8 @@ sender inventory.
 ## Verify it
 
 - [Full 2026-12-06 report](../data/2026-12-06/report.md)
+- [2026-12-08 report](../data/2026-12-08/report.md)
+- [Comparison of the two editions](../data/2026-12-08/diff.md)
 - [Scored dataset](../data/2026-12-06/results.csv)
 - [Raw DNS answers](../data/2026-12-06/records.json)
 - [Method and limits](methodology.md)

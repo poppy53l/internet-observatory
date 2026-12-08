@@ -13,6 +13,11 @@ All notable changes to this project are documented here. The format follows
   domains publish `p=reject`), explains the student impact, recommends a sender
   inventory before tightening, and states what the measurement cannot prove. It
   is backed by the dated report, scored dataset, raw answers, and method.
+- A second snapshot at `data/2026-12-08/`, collected with the same population and
+  measurement method, plus its `diff.md` and `diff.json`. The diff found 78
+  unchanged domains, no policy transitions, and no collection errors. It is
+  published as a reproducibility check, not a trend. The collection logic is the
+  same as 2026-12-06; only the tool version and the diff layer changed.
 
 ## [0.3.0] - 2026-12-08
 
