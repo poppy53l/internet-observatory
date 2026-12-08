@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- A one-page brief for campus IT teams at `docs/brief-campus-it.md`, linked from
+  the top of the README. It leads with the university finding (9 of 46 sampled
+  domains publish `p=reject`), explains the student impact, recommends a sender
+  inventory before tightening, and states what the measurement cannot prove. It
+  is backed by the dated report, scored dataset, raw answers, and method.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added

@@ -9,6 +9,11 @@ The list is a convenience sample: 46 universities, 8 public administrations, and
 including state-owned operators). Every number below describes those domains. It
 is not a random sample and not an estimate for Spain.
 
+> **Campus IT brief:** [9 of 46 sampled university domains enforce DMARC](docs/brief-campus-it.md)
+> — a one-page explanation and one practical recommendation, with the
+> [dated report](data/2026-12-06/report.md), [dataset](data/2026-12-06/results.csv),
+> and [method](docs/methodology.md).
+
 This repository is the first module of a longer-running public measurement
 programme. The value is not the tool: it is the **snapshot**, taken at a known
 time against a known population with a published method, so that the next
