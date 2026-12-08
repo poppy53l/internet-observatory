@@ -79,6 +79,9 @@ observatory check upct.es
 
 # Take a snapshot of the whole population
 observatory snapshot
+
+# Compare two snapshots
+observatory diff data/2026-12-06 data/2027-03-01
 ```
 
 A full run is 78 domains × 13 queries = 1,014 DNS lookups. With the default six
@@ -99,6 +102,21 @@ away from the population.
 | `results.csv` | One row per domain, including its group and scored components |
 | `report.md` | Generated report: headline shares with 95% intervals, findings, group breakdown, and the full table |
 
+`observatory diff` compares two snapshot directories and writes `diff.md` and
+`diff.json` (into the current snapshot unless `--out` is given):
+
+| File | Contents |
+|---|---|
+| `diff.md` | Domain-by-domain Markdown diff: shares, score moves, policy transitions, and population changes |
+| `diff.json` | The same diff as structured data, for downstream tools or a later edition |
+
+The diff compares the **scored rows** of the two snapshots, not the raw DNS
+answers. Share and score changes use only domains present in both snapshots;
+added and removed domains are listed separately and cannot masquerade as a
+posture change. A policy transition (`dmarc missing -> reject`, for example) is
+the domain-level evidence behind a share move. The diff reports arithmetic
+deltas, not a significance test.
+
 The report is generated from the data, never edited by hand. To re-render a
 snapshot offline, run the same command with `--offline` and the cache intact.
 
@@ -106,6 +124,7 @@ snapshot offline, run the same command with `--offline` and the cache intact.
 observatory snapshot --out data/2026-12-06 --workers 6
 observatory snapshot --out data/2026-12-06 --offline   # reuse cached answers
 observatory report --snapshot data/2026-12-06          # re-render from records.json
+observatory snapshot --out data/2027-03-01 --diff-against data/2026-12-06
 ```
 
 ## Reproducibility
@@ -129,7 +148,8 @@ src/observatory/
   stats.py      Wilson intervals for the reported shares
   snapshot.py   Collection, scoring, grouping, and artifact writing
   report.py     Markdown report generation
-  cli.py        `observatory snapshot` and `observatory check`
+  diff.py       Snapshot comparison and diff rendering
+  cli.py        `observatory snapshot`, `check`, `report`, and `diff`
 ```
 
 The parsing layer has no network code and the report layer has no I/O, so both
@@ -159,10 +179,14 @@ are tested directly. CI runs lint, format checks, and the full suite on Python
 1. **v0.1** — first email authentication snapshot.
 2. **v0.2** — uncertainty intervals, a validated group breakdown, and a scope
    reframed from "Spanish institutions" to the 78 named domains (this release).
-3. **v0.3** — second snapshot and a diff report: what changed between editions.
-4. **v0.4** — DNSSEC validation coverage for the same population.
-5. **v0.5** — RPKI ROA coverage for the ASNs that host the population.
-6. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
+3. **v0.3** — snapshot diff engine: a domain-level comparison of two editions,
+   with explicit handling of population changes and policy transitions (this
+   release).
+4. **v0.4** — the second snapshot, taken with the v0.3 diff engine, so the
+   change since 2026-12-06 is measured rather than described.
+5. **v0.5** — DNSSEC validation coverage for the same population.
+6. **v0.6** — RPKI ROA coverage for the ASNs that host the population.
+7. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
    and a methodology note detailed enough to be cited.
 
 ## License

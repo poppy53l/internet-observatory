@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import __version__
 from .checks import COMMON_DKIM_SELECTORS, collect_domain
+from .diff import DiffError, compare_snapshots, load_snapshot, write_diff
 from .doh import DEFAULT_ENDPOINT, DohClient
 from .report import render
 from .score import score_domain
@@ -50,6 +51,14 @@ def _snapshot(args: argparse.Namespace) -> int:
     if not population:
         print(f"no domains in {args.domains}", file=sys.stderr)
         return 2
+
+    previous = None
+    if args.diff_against is not None:
+        try:
+            previous = load_snapshot(args.diff_against)
+        except DiffError as exc:
+            print(exc, file=sys.stderr)
+            return 2
 
     groups = None
     if args.groups is not None:
@@ -97,6 +106,11 @@ def _snapshot(args: argparse.Namespace) -> int:
 
     write_snapshot(snapshot, out_dir)
 
+    if previous is not None:
+        diff = compare_snapshots(previous, snapshot)
+        write_diff(diff, out_dir)
+        print(f"wrote {out_dir}/diff.md, {out_dir}/diff.json")
+
     results = snapshot["results"]
     mean = sum(row["score"] for row in results) / len(results)
     grades = Counter(row["grade"] for row in results)
@@ -138,6 +152,26 @@ def _report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _diff(args: argparse.Namespace) -> int:
+    try:
+        previous = load_snapshot(args.previous)
+        current = load_snapshot(args.current)
+    except DiffError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    diff = compare_snapshots(previous, current)
+    out = args.out or args.current
+    write_diff(diff, out)
+    summary = diff["summary"]
+    print(
+        f"common {summary['common']}, improved {summary['improved']}, "
+        f"regressed {summary['regressed']}, neutral {summary['neutral']}, "
+        f"unchanged {summary['unchanged']}"
+    )
+    print(f"wrote {out}/diff.md, {out}/diff.json")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="observatory",
@@ -159,6 +193,12 @@ def build_parser() -> argparse.ArgumentParser:
     snapshot.add_argument("--limit", type=int, default=None, help="first N domains only")
     snapshot.add_argument("--workers", type=int, default=6, help="concurrent lookups")
     snapshot.add_argument("--timeout", type=float, default=15.0)
+    snapshot.add_argument(
+        "--diff-against",
+        type=Path,
+        default=None,
+        help="previous snapshot directory; writes diff.md and diff.json",
+    )
     _add_network_options(snapshot)
     snapshot.set_defaults(func=_snapshot)
 
@@ -171,6 +211,17 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--snapshot", type=Path, required=True, help="snapshot directory")
     report.add_argument("--out", type=Path, default=None, help="output file")
     report.set_defaults(func=_report)
+
+    diff = subparsers.add_parser("diff", help="compare two snapshots")
+    diff.add_argument("previous", type=Path, help="earlier snapshot directory")
+    diff.add_argument("current", type=Path, help="later snapshot directory")
+    diff.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="output directory for diff.md and diff.json (default: current)",
+    )
+    diff.set_defaults(func=_diff)
 
     return parser
 

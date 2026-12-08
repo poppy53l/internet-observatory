@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-08
+
+### Added
+
+- `observatory diff PREVIOUS CURRENT`: compares two snapshot directories and
+  writes `diff.md` and `diff.json`. The diff reports share changes, mean-score
+  movement, per-domain field changes, DMARC and SPF policy transitions, and
+  added/removed domains.
+- `observatory snapshot --diff-against PREVIOUS`: takes a snapshot and writes
+  its diff against an earlier edition in the same run, so an edition cannot be
+  published without its comparison.
+- `src/observatory/diff.py` and `tests/test_diff.py`.
+
+### Changed
+
+- Share and score changes in a diff use only domains present in both snapshots.
+  Added and removed domains are listed separately, because a population change
+  must not look like a posture change.
+- The diff compares scored rows rather than re-parsing raw DNS answers. It says
+  so, and points the reader to the snapshots for raw evidence.
+- Per-domain direction (`improved`, `regressed`, `neutral`) is derived from the
+  score delta and the appearance or clearance of collection errors, not from a
+  guess about intent.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

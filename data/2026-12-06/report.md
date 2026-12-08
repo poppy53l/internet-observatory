@@ -144,4 +144,4 @@ DKIM selectors cannot be enumerated from DNS, so only a fixed list of common sel
 
 Raw answers are stored in `records.json`; `results.csv` holds the scored table, including the group column; this file is generated from both, never edited by hand.
 
-_Rendered by internet-observatory 0.2.0 from records.json._
+_Rendered by internet-observatory 0.3.0 from records.json._
