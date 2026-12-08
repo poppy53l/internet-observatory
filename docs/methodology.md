@@ -188,6 +188,13 @@ edited by hand.
    not remove selection bias. Nothing here estimates Spain as a whole.
 8. **Group sizes are small.** The public-administration group has eight domains,
    so its interval is wide. Group comparisons are descriptive.
+9. **`pct` is legacy.** RFC 9989 (May 2026) removed the `pct` tag; receivers that
+   implement it ignore the tag. The rubric still scales a domain's DMARC points
+   by a published `pct` (v0.3.0 behaviour), which understates enforcement for
+   four domains in this population, including `unileon.es` (`p=reject; pct=5`).
+   Policy labels and the `p=reject` share are unaffected, because they read the
+   `p=` value only. Correcting the rubric is a separate, versioned change, so
+   that these two snapshots stay comparable.
 
 ## 8. Citing a snapshot
 
