@@ -100,10 +100,11 @@ def render(snapshot: dict[str, Any]) -> str:
     lines.append(
         f"**Population:** {total} named domains \u00b7 **Snapshot:** {meta['generated_at']}  "
     )
-    lines.append(
-        f"**Collected by:** internet-observatory {meta['tool_version']} "
-        f"\u00b7 **Resolver:** {meta['endpoint']}"
-    )
+    scored_with = meta.get("rescored_with")
+    collected = f"**Collected by:** internet-observatory {meta['tool_version']}"
+    if scored_with:
+        collected += f", scored with {scored_with}"
+    lines.append(f"{collected} \u00b7 **Resolver:** {meta['endpoint']}")
     lines.append("")
     lines.append(
         "**Scope:** a fixed convenience sample, not a random or national sample. "
@@ -250,9 +251,7 @@ def render(snapshot: dict[str, Any]) -> str:
 
     rows: list[list[Any]] = []
     for row in ordered:
-        dmarc_cell = (
-            f"{row['dmarc_policy']} {row['dmarc_pct']}%" if row["dmarc_present"] else "missing"
-        )
+        dmarc_cell = row["dmarc_policy"] if row["dmarc_present"] else "missing"
         dkim_cell = row["dkim_selectors"].count(",") + 1 if row["dkim_selectors"] else 0
         table_row: list[Any] = [
             row["domain"],
@@ -268,6 +267,13 @@ def render(snapshot: dict[str, Any]) -> str:
         rows.append(table_row)
     lines.append(_table(headers, rows))
     lines.append("")
+    if any(row["dmarc_present"] and int(row.get("dmarc_pct", 100)) != 100 for row in results):
+        lines.append(
+            "Some domains publish a `pct` value below 100. RFC 9989 removed the "
+            "tag, so it is retained in `results.csv` but is not read as partial "
+            "enforcement."
+        )
+        lines.append("")
 
     lines.append("## Method and limits")
     lines.append("")

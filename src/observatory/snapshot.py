@@ -170,6 +170,18 @@ def _write_text(path: Path, text: str) -> None:
         handle.write(text)
 
 
+def rescore_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Recompute ``score`` and ``grade`` for every result, in place.
+
+    Collection data is untouched, so the raw answers stay the evidence. This is
+    how a rubric change reaches an already-collected snapshot without querying
+    DNS again.
+    """
+    for row in snapshot["results"]:
+        row["score"], row["grade"] = score_domain(row)
+    return snapshot
+
+
 def write_snapshot(snapshot: dict[str, Any], out_dir: Path) -> None:
     """Write ``records.json``, ``results.csv`` and ``report.md``."""
     out_dir.mkdir(parents=True, exist_ok=True)

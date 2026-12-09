@@ -42,7 +42,7 @@ common domains are unchanged and there were no collection errors. The
 the first edition, not a trend. The [report](data/2026-12-08/report.md) is
 committed with its raw answers.
 
-The mean rubric score is 73.7/100. The score is a communication device, not a
+The mean rubric score is 74.7/100. The score is a communication device, not a
 ranking; the headline shares above do not depend on it.
 
 ## What it measures
@@ -62,7 +62,7 @@ and published, so anyone can recompute it from `results.csv`:
 | Component | Points |
 |---|---|
 | SPF `-all` / `~all` / `?all` / `+all` | 25 / 18 / 8 / 0 |
-| DMARC `p=reject` / `quarantine` / `none` | 35 / 22 / 8 (scaled by `pct=`) |
+| DMARC `p=reject` / `quarantine` / `none` | 35 / 22 / 8 |
 | DKIM key published (revoked key) | 25 (5) |
 | Usable MX | 15 |
 | More than 10 SPF DNS lookups | −5 |
@@ -94,6 +94,9 @@ observatory snapshot
 
 # Compare two snapshots
 observatory diff data/2026-12-06 data/2027-03-01
+
+# Reapply the current rubric to an existing snapshot (no DNS queries)
+observatory rescore --snapshot data/2026-12-06
 ```
 
 A full run is 78 domains × 13 queries = 1,014 DNS lookups. With the default six
@@ -190,15 +193,17 @@ are tested directly. CI runs lint, format checks, and the full suite on Python
 
 1. **v0.1** — first email authentication snapshot.
 2. **v0.2** — uncertainty intervals, a validated group breakdown, and a scope
-   reframed from "Spanish institutions" to the 78 named domains (this release).
+   reframed from "Spanish institutions" to the 78 named domains.
 3. **v0.3** — snapshot diff engine: a domain-level comparison of two editions,
-   with explicit handling of population changes and policy transitions (this
-   release).
+   with explicit handling of population changes and policy transitions.
 4. **Done (2026-12-08)** — the second snapshot, taken with the v0.3 diff engine.
    It found no scored changes; it is a reproducibility check, not a trend.
-5. **v0.4** — DNSSEC validation coverage for the same population.
-6. **v0.5** — RPKI ROA coverage for the ASNs that host the population.
-7. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
+5. **v0.4** — rubric aligned with RFC 9989 (`pct` no longer scored), plus
+   `observatory rescore` and both snapshots rescored under the new rubric (this
+   release).
+6. **v0.5** — DNSSEC validation coverage for the same population.
+7. **v0.6** — RPKI ROA coverage for the ASNs that host the population.
+8. **v1.0** — a quarterly edition with a stable schema, a public dataset release,
    and a methodology note detailed enough to be cited.
 
 ## License

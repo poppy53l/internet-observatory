@@ -14,6 +14,7 @@ from observatory.snapshot import (
     build_snapshot,
     read_groups,
     read_population,
+    rescore_snapshot,
     total_failure,
     write_snapshot,
 )
@@ -70,6 +71,40 @@ def test_write_snapshot_produces_three_artifacts(tmp_path):
     report = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "Email authentication posture" in report
     assert "bad.example" in report
+
+
+def test_rescore_recomputes_scores_and_keeps_collection_data(tmp_path):
+    snapshot = build_snapshot(["good.example", "bad.example"], fetch, META)
+    snapshot["results"][1]["score"] = 1
+    snapshot["results"][1]["grade"] = "F"
+    raw_before = json.dumps(snapshot["raw"], sort_keys=True)
+
+    rescore_snapshot(snapshot)
+
+    assert snapshot["results"][1]["score"] == 100
+    assert snapshot["results"][1]["grade"] == "A"
+    assert json.dumps(snapshot["raw"], sort_keys=True) == raw_before
+
+    write_snapshot(snapshot, tmp_path)
+    records = json.loads((tmp_path / "records.json").read_text(encoding="utf-8"))
+    assert records["results"][1]["score"] == 100
+    assert "TXT good.example" in records["raw"]
+
+
+def test_report_does_not_treat_pct_as_partial_enforcement():
+    def fetch_pct(name: str, rtype: str) -> Answer:
+        records = {
+            ("pct.example", "TXT"): ('"v=spf1 -all"',),
+            ("_dmarc.pct.example", "TXT"): ('"v=DMARC1; p=reject; pct=5"',),
+            ("pct.example", "MX"): ("10 mail.pct.example.",),
+        }
+        return answer(name, rtype, *records.get((name, rtype), ()))
+
+    snapshot = build_snapshot(["pct.example"], fetch_pct, META)
+    assert snapshot["results"][0]["score"] == 75
+    report = render(snapshot)
+    assert "reject 5%" not in report
+    assert "RFC 9989 removed the" in report
 
 
 def test_report_reports_findings_with_uncertainty():

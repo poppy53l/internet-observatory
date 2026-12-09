@@ -1,7 +1,7 @@
 # Email authentication posture
 
 **Population:** 78 named domains · **Snapshot:** 2026-12-06T10:48:56Z  
-**Collected by:** internet-observatory 0.1.0 · **Resolver:** https://cloudflare-dns.com/dns-query
+**Collected by:** internet-observatory 0.1.0, scored with 0.4.0 · **Resolver:** https://cloudflare-dns.com/dns-query
 
 **Scope:** a fixed convenience sample, not a random or national sample. The numbers describe these domains only.
 
@@ -13,9 +13,9 @@
 | SPF ending in `-all` | 54/78 | 69% | 58–78% |
 | DKIM key found | 55/78 | 71% | 60–79% |
 | Usable MX | 73/78 | 94% | 86–97% |
-| Rubric grade A | 16/78 | 21% | 13–31% |
+| Rubric grade A | 17/78 | 22% | 14–32% |
 
-Across all 78 domains, the mean rubric score is 73.7/100. The score is a communication device, not a ranking; the headline above does not depend on it.
+Across all 78 domains, the mean rubric score is 74.7/100. The score is a communication device, not a ranking; the headline above does not depend on it.
 
 The intervals are Wilson score intervals for a count out of a fixed denominator. They show how much a share of this size would move under binomial resampling of these domains; they are not a margin of error for Spanish institutions as a whole.
 
@@ -23,10 +23,10 @@ The intervals are Wilson score intervals for a count out of a fixed denominator.
 
 | Grade | Domains | Share | 95% CI |
 | --- | --- | --- | --- |
-| A | 16 | 21% | 13–31% |
+| A | 17 | 22% | 14–32% |
 | B | 21 | 27% | 18–38% |
 | C | 31 | 40% | 30–51% |
-| D | 7 | 9% | 4–17% |
+| D | 6 | 8% | 4–16% |
 | F | 3 | 4% | 1–11% |
 
 ## Findings
@@ -55,84 +55,86 @@ Sorted by group and domain, not by score; the rubric is not a ranking.
 
 | Domain | Group | Grade | Score | SPF (lookups) | DMARC | DKIM | MX |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| deusto.es | Universities | A | 100 | fail (6) | reject 100% | 2 | 2 |
-| ehu.eus | Universities | C | 73 | fail (8) | none 100% | 1 | 1 |
-| uab.cat | Universities | B | 80 | softfail (3) | quarantine 100% | 3 | 1 |
-| uah.es | Universities | C | 73 | fail (3) | none 100% | 3 | 1 |
-| uam.es | Universities | C | 73 | fail (2) | none 100% | 2 | 2 |
-| ub.edu | Universities | C | 73 | fail (2) | none 100% | 2 | 2 |
+| deusto.es | Universities | A | 100 | fail (6) | reject | 2 | 2 |
+| ehu.eus | Universities | C | 73 | fail (8) | none | 1 | 1 |
+| uab.cat | Universities | B | 80 | softfail (3) | quarantine | 3 | 1 |
+| uah.es | Universities | C | 73 | fail (3) | none | 3 | 1 |
+| uam.es | Universities | C | 73 | fail (2) | none | 2 | 2 |
+| ub.edu | Universities | C | 73 | fail (2) | none | 2 | 2 |
 | ubu.es | Universities | D | 40 | fail (5) | missing | 0 | 1 |
-| uc3m.es | Universities | C | 56 | neutral (1) | none 100% | 3 | 5 |
-| uclm.es | Universities | A | 100 | fail (1) | reject 100% | 2 | 1 |
-| ucm.es | Universities | B | 80 | softfail (2) | quarantine 100% | 2 | 5 |
-| uco.es | Universities | C | 66 | softfail (4) | none 100% | 1 | 2 |
-| udc.es | Universities | B | 87 | fail (1) | quarantine 100% | 3 | 1 |
-| udg.edu | Universities | C | 66 | softfail (9) | none 100% | 3 | 2 |
-| udl.cat | Universities | C | 73 | fail (10) | none 100% | 2 | 1 |
-| ugr.es | Universities | D | 48 | fail (0) | none 100% | 0 | 2 |
-| uhu.es | Universities | C | 62 | fail (2) | quarantine 100% | 0 | 2 |
-| uib.es | Universities | A | 100 | fail (2) | reject 100% | 1 | 2 |
-| uji.es | Universities | A | 100 | fail (1) | reject 100% | 1 | 5 |
-| ull.es | Universities | C | 66 | softfail (1) | none 100% | 1 | 2 |
-| ulpgc.es | Universities | A | 93 | softfail (5) | reject 100% | 1 | 1 |
-| um.es | Universities | C | 73 | fail (3) | none 100% | 3 | 2 |
-| uma.es | Universities | B | 87 | fail (0) | quarantine 100% | 1 | 4 |
-| unav.edu | Universities | B | 78 | fail (5) | quarantine 60% | 3 | 5 |
-| unavarra.es | Universities | D | 48 | fail (8) | none 100% | 0 | 2 |
-| uned.es | Universities | B | 87 | fail (1) | quarantine 100% | 1 | 1 |
-| unex.es | Universities | C | 73 | fail (1) | none 100% | 2 | 1 |
-| unican.es | Universities | B | 87 | fail (2) | quarantine 100% | 2 | 2 |
-| unileon.es | Universities | C | 60 | softfail (6) | reject 5% | 2 | 5 |
-| uniovi.es | Universities | D | 48 | fail (3) | none 100% | 0 | 2 |
-| unirioja.es | Universities | A | 100 | fail (6) | reject 100% | 1 | 1 |
-| unizar.es | Universities | B | 80 | softfail (3) | quarantine 100% | 3 | 2 |
-| uoc.edu | Universities | C | 66 | softfail (2) | none 100% | 3 | 7 |
-| upc.edu | Universities | D | 48 | neutral (4) | quarantine 0% | 1 | 5 |
-| upct.es | Universities | C | 73 | fail (3) | none 100% | 1 | 2 |
-| upf.edu | Universities | A | 93 | softfail (5) | reject 100% | 4 | 1 |
-| upm.es | Universities | C | 73 | fail (3) | none 100% | 3 | 2 |
-| upo.es | Universities | C | 62 | fail (0) | quarantine 100% | 0 | 2 |
-| upv.es | Universities | B | 80 | softfail (2) | quarantine 100% | 1 | 1 |
-| urjc.es | Universities | C | 73 | fail (1) | none 100% | 1 | 1 |
-| urv.cat | Universities | B | 76 | fail (2) | quarantine 50% | 1 | 1 |
-| us.es | Universities | C | 73 | fail (8) | none 100% | 2 | 1 |
-| usal.es | Universities | A | 93 | softfail (4) | reject 100% | 1 | 5 |
-| usc.es | Universities | C | 73 | fail (2) | none 100% | 1 | 1 |
-| uv.es | Universities | C | 62 | fail (7) | quarantine 100% | 0 | 2 |
-| uva.es | Universities | C | 73 | fail (2) | none 100% | 2 | 1 |
-| uvigo.gal | Universities | C | 73 | fail (4) | none 100% | 3 | 2 |
+| uc3m.es | Universities | C | 56 | neutral (1) | none | 3 | 5 |
+| uclm.es | Universities | A | 100 | fail (1) | reject | 2 | 1 |
+| ucm.es | Universities | B | 80 | softfail (2) | quarantine | 2 | 5 |
+| uco.es | Universities | C | 66 | softfail (4) | none | 1 | 2 |
+| udc.es | Universities | B | 87 | fail (1) | quarantine | 3 | 1 |
+| udg.edu | Universities | C | 66 | softfail (9) | none | 3 | 2 |
+| udl.cat | Universities | C | 73 | fail (10) | none | 2 | 1 |
+| ugr.es | Universities | D | 48 | fail (0) | none | 0 | 2 |
+| uhu.es | Universities | C | 62 | fail (2) | quarantine | 0 | 2 |
+| uib.es | Universities | A | 100 | fail (2) | reject | 1 | 2 |
+| uji.es | Universities | A | 100 | fail (1) | reject | 1 | 5 |
+| ull.es | Universities | C | 66 | softfail (1) | none | 1 | 2 |
+| ulpgc.es | Universities | A | 93 | softfail (5) | reject | 1 | 1 |
+| um.es | Universities | C | 73 | fail (3) | none | 3 | 2 |
+| uma.es | Universities | B | 87 | fail (0) | quarantine | 1 | 4 |
+| unav.edu | Universities | B | 87 | fail (5) | quarantine | 3 | 5 |
+| unavarra.es | Universities | D | 48 | fail (8) | none | 0 | 2 |
+| uned.es | Universities | B | 87 | fail (1) | quarantine | 1 | 1 |
+| unex.es | Universities | C | 73 | fail (1) | none | 2 | 1 |
+| unican.es | Universities | B | 87 | fail (2) | quarantine | 2 | 2 |
+| unileon.es | Universities | A | 93 | softfail (6) | reject | 2 | 5 |
+| uniovi.es | Universities | D | 48 | fail (3) | none | 0 | 2 |
+| unirioja.es | Universities | A | 100 | fail (6) | reject | 1 | 1 |
+| unizar.es | Universities | B | 80 | softfail (3) | quarantine | 3 | 2 |
+| uoc.edu | Universities | C | 66 | softfail (2) | none | 3 | 7 |
+| upc.edu | Universities | C | 70 | neutral (4) | quarantine | 1 | 5 |
+| upct.es | Universities | C | 73 | fail (3) | none | 1 | 2 |
+| upf.edu | Universities | A | 93 | softfail (5) | reject | 4 | 1 |
+| upm.es | Universities | C | 73 | fail (3) | none | 3 | 2 |
+| upo.es | Universities | C | 62 | fail (0) | quarantine | 0 | 2 |
+| upv.es | Universities | B | 80 | softfail (2) | quarantine | 1 | 1 |
+| urjc.es | Universities | C | 73 | fail (1) | none | 1 | 1 |
+| urv.cat | Universities | B | 87 | fail (2) | quarantine | 1 | 1 |
+| us.es | Universities | C | 73 | fail (8) | none | 2 | 1 |
+| usal.es | Universities | A | 93 | softfail (4) | reject | 1 | 5 |
+| usc.es | Universities | C | 73 | fail (2) | none | 1 | 1 |
+| uv.es | Universities | C | 62 | fail (7) | quarantine | 0 | 2 |
+| uva.es | Universities | C | 73 | fail (2) | none | 2 | 1 |
+| uvigo.gal | Universities | C | 73 | fail (4) | none | 3 | 2 |
 | administracion.gob.es | Public administrations | F | 18 | softfail (1) | missing | 0 | 0 |
 | aeat.es | Public administrations | F | 23 | neutral (1) | missing | 0 | 1 |
-| dgt.es | Public administrations | B | 87 | fail (3) | quarantine 100% | 2 | 2 |
-| guardiacivil.es | Public administrations | D | 41 | softfail (2) | none 100% | 0 | 4 |
-| policia.es | Public administrations | B | 75 | fail (0) | reject 100% | 0 | 2 |
+| dgt.es | Public administrations | B | 87 | fail (3) | quarantine | 2 | 2 |
+| guardiacivil.es | Public administrations | D | 41 | softfail (2) | none | 0 | 4 |
+| policia.es | Public administrations | B | 75 | fail (0) | reject | 0 | 2 |
 | sede.gob.es | Public administrations | F | 18 | softfail (1) | missing | 0 | 0 |
-| seg-social.es | Public administrations | C | 55 | softfail (2) | quarantine 100% | 0 | 2 |
-| sepe.es | Public administrations | C | 66 | softfail (1) | none 100% | 2 | 4 |
-| adif.es | Critical services | A | 93 | softfail (5) | reject 100% | 2 | 2 |
-| aena.es | Critical services | A | 100 | fail (4) | reject 100% | 2 | 1 |
-| amazon.es | Critical services | C | 62 | fail (1) | quarantine 100% | 0 | 1 |
-| bankinter.com | Critical services | B | 75 | fail (1) | reject 100% | 0 | 2 |
-| bbva.es | Critical services | B | 75 | fail (2) | reject 100% | 0 | 5 |
-| cabify.com | Critical services | A | 93 | softfail (1) | reject 100% | 2 | 5 |
-| caixabank.es | Critical services | B | 75 | fail (3) | reject 100% | 0 | 2 |
-| correos.es | Critical services | D | 53 | softfail (2) | reject 100% | 0 | 0 |
-| elcorteingles.es | Critical services | A | 100 | fail (7) | reject 100% | 4 | 1 |
-| endesa.com | Critical services | C | 60 | fail (2) | reject 100% | 0 | 0 |
-| glovoapp.com | Critical services | B | 87 | fail (6) | quarantine 100% | 3 | 5 |
-| iberdrola.com | Critical services | C | 58 | neutral (1) | reject 100% | 0 | 1 |
-| idealista.com | Critical services | B | 87 | fail (3) | quarantine 100% | 1 | 1 |
-| inditex.com | Critical services | A | 100 | fail (1) | reject 100% | 4 | 2 |
-| mercadona.es | Critical services | B | 87 | fail (2) | quarantine 100% | 2 | 2 |
-| movistar.es | Critical services | B | 75 | fail (6) | reject 100% | 0 | 1 |
-| naturgy.com | Critical services | A | 100 | fail (7) | reject 100% | 5 | 1 |
-| orange.es | Critical services | C | 73 | fail (10) | none 100% | 1 | 1 |
-| renfe.com | Critical services | C | 60 | fail (0) | reject 100% | 0 | 0 |
-| repsol.com | Critical services | A | 100 | fail (3) | reject 100% | 3 | 2 |
-| santander.com | Critical services | B | 75 | fail (4) | reject 100% | 0 | 9 |
-| telefonica.com | Critical services | C | 73 | fail (3) | none 100% | 3 | 1 |
-| vodafone.es | Critical services | A | 100 | fail (6) | reject 100% | 1 | 3 |
-| wallapop.com | Critical services | B | 87 | fail (5) | quarantine 100% | 4 | 5 |
+| seg-social.es | Public administrations | C | 55 | softfail (2) | quarantine | 0 | 2 |
+| sepe.es | Public administrations | C | 66 | softfail (1) | none | 2 | 4 |
+| adif.es | Critical services | A | 93 | softfail (5) | reject | 2 | 2 |
+| aena.es | Critical services | A | 100 | fail (4) | reject | 2 | 1 |
+| amazon.es | Critical services | C | 62 | fail (1) | quarantine | 0 | 1 |
+| bankinter.com | Critical services | B | 75 | fail (1) | reject | 0 | 2 |
+| bbva.es | Critical services | B | 75 | fail (2) | reject | 0 | 5 |
+| cabify.com | Critical services | A | 93 | softfail (1) | reject | 2 | 5 |
+| caixabank.es | Critical services | B | 75 | fail (3) | reject | 0 | 2 |
+| correos.es | Critical services | D | 53 | softfail (2) | reject | 0 | 0 |
+| elcorteingles.es | Critical services | A | 100 | fail (7) | reject | 4 | 1 |
+| endesa.com | Critical services | C | 60 | fail (2) | reject | 0 | 0 |
+| glovoapp.com | Critical services | B | 87 | fail (6) | quarantine | 3 | 5 |
+| iberdrola.com | Critical services | C | 58 | neutral (1) | reject | 0 | 1 |
+| idealista.com | Critical services | B | 87 | fail (3) | quarantine | 1 | 1 |
+| inditex.com | Critical services | A | 100 | fail (1) | reject | 4 | 2 |
+| mercadona.es | Critical services | B | 87 | fail (2) | quarantine | 2 | 2 |
+| movistar.es | Critical services | B | 75 | fail (6) | reject | 0 | 1 |
+| naturgy.com | Critical services | A | 100 | fail (7) | reject | 5 | 1 |
+| orange.es | Critical services | C | 73 | fail (10) | none | 1 | 1 |
+| renfe.com | Critical services | C | 60 | fail (0) | reject | 0 | 0 |
+| repsol.com | Critical services | A | 100 | fail (3) | reject | 3 | 2 |
+| santander.com | Critical services | B | 75 | fail (4) | reject | 0 | 9 |
+| telefonica.com | Critical services | C | 73 | fail (3) | none | 3 | 1 |
+| vodafone.es | Critical services | A | 100 | fail (6) | reject | 1 | 3 |
+| wallapop.com | Critical services | B | 87 | fail (5) | quarantine | 4 | 5 |
+
+Some domains publish a `pct` value below 100. RFC 9989 removed the tag, so it is retained in `results.csv` but is not read as partial enforcement.
 
 ## Method and limits
 
@@ -144,4 +146,4 @@ DKIM selectors cannot be enumerated from DNS, so only a fixed list of common sel
 
 Raw answers are stored in `records.json`; `results.csv` holds the scored table, including the group column; this file is generated from both, never edited by hand.
 
-_Rendered by internet-observatory 0.3.0 from records.json._
+_Rendered by internet-observatory 0.4.0 from records.json._

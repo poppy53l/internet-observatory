@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
 ### Added
 
 - A one-page brief for campus IT teams at `docs/brief-campus-it.md`, linked from
@@ -18,9 +20,25 @@ All notable changes to this project are documented here. The format follows
   unchanged domains, no policy transitions, and no collection errors. It is
   published as a reproducibility check, not a trend. The collection logic is the
   same as 2026-12-06; only the tool version and the diff layer changed.
+- `observatory rescore --snapshot DIR [--diff-against PREVIOUS]`: reapplies the
+  current rubric to an already-collected snapshot without querying DNS, rewrites
+  its artifacts, and records the scoring version as `rescored_with` in metadata.
 
 ### Changed
 
+- The rubric no longer scales DMARC points by `pct`. RFC 9989 (May 2026) removed
+  the tag, so a published `pct` is retained as an observed value in `results.csv`
+  and `records.json` but is no longer read as partial enforcement.
+- The report table shows the DMARC policy only. When a domain still publishes a
+  legacy `pct` below 100, a note points to the raw value without implying partial
+  enforcement.
+- Reports and diffs record collection and scoring separately: a rescored snapshot
+  names both the collecting tool and the scoring version.
+- Both committed snapshots were rescored with 0.4.0. Four university domains
+  change score: `unileon.es` 60 -> 93, `unav.edu` 78 -> 87, `urv.cat` 76 -> 87,
+  and `upc.edu` 48 -> 70. The population mean moves from 73.7 to 74.7, grade A
+  from 16 to 17, and grade D from 7 to 6. The 2026-12-08 diff still reports 78
+  unchanged domains, because both snapshots use the same rubric.
 - The brief was revised by the author; no external review has taken place. The
   claim about `rua` was narrowed to what DNS can show (an address is published;
   receipt and review were not verified), the `pct` staging advice was replaced

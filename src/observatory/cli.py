@@ -20,6 +20,7 @@ from .snapshot import (
     build_snapshot,
     read_groups,
     read_population,
+    rescore_snapshot,
     total_failure,
     write_snapshot,
 )
@@ -152,6 +153,41 @@ def _report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _rescore(args: argparse.Namespace) -> int:
+    records_path = args.snapshot / "records.json"
+    if not records_path.exists():
+        print(f"no records.json in {args.snapshot}", file=sys.stderr)
+        return 2
+    snapshot = json.loads(records_path.read_text(encoding="utf-8"))
+    rescore_snapshot(snapshot)
+    snapshot["meta"]["rescored_with"] = __version__
+    write_snapshot(snapshot, args.snapshot)
+
+    if args.diff_against is not None:
+        try:
+            previous = load_snapshot(args.diff_against)
+        except DiffError as exc:
+            print(exc, file=sys.stderr)
+            return 2
+        diff = compare_snapshots(previous, snapshot)
+        write_diff(diff, args.snapshot)
+        summary = diff["summary"]
+        print(
+            f"common {summary['common']}, improved {summary['improved']}, "
+            f"regressed {summary['regressed']}, neutral {summary['neutral']}, "
+            f"unchanged {summary['unchanged']}"
+        )
+        print(f"wrote {args.snapshot}/diff.md, {args.snapshot}/diff.json")
+
+    results = snapshot["results"]
+    mean = sum(row["score"] for row in results) / len(results)
+    grades = Counter(row["grade"] for row in results)
+    distribution = "  ".join(f"{grade}:{grades[grade]}" for grade in "ABCDF")
+    print(f"mean score {mean:.1f}/100   grades {distribution}")
+    print(f"rescored {args.snapshot}/records.json, results.csv, report.md")
+    return 0
+
+
 def _diff(args: argparse.Namespace) -> int:
     try:
         previous = load_snapshot(args.previous)
@@ -211,6 +247,19 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--snapshot", type=Path, required=True, help="snapshot directory")
     report.add_argument("--out", type=Path, default=None, help="output file")
     report.set_defaults(func=_report)
+
+    rescore = subparsers.add_parser(
+        "rescore",
+        help="re-score a snapshot after a rubric change, without querying DNS",
+    )
+    rescore.add_argument("--snapshot", type=Path, required=True, help="snapshot directory")
+    rescore.add_argument(
+        "--diff-against",
+        type=Path,
+        default=None,
+        help="previous snapshot directory; rewrites diff.md and diff.json",
+    )
+    rescore.set_defaults(func=_rescore)
 
     diff = subparsers.add_parser("diff", help="compare two snapshots")
     diff.add_argument("previous", type=Path, help="earlier snapshot directory")

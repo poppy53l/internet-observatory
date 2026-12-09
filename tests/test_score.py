@@ -48,9 +48,10 @@ def test_monitor_only_dmarc_keeps_partial_credit():
     assert grade == "C"
 
 
-def test_partial_dmarc_percentage_scales_points():
-    score, _ = score_domain(record(dmarc_pct=50))
-    assert score == 83
+def test_dmarc_pct_does_not_scale_points():
+    # RFC 9989 removed the tag; a conforming receiver ignores it.
+    assert score_domain(record(dmarc_pct=5)) == score_domain(record(dmarc_pct=100))
+    assert score_domain(record(dmarc_pct=0)) == (100, "A")
 
 
 def test_revoked_dkim_key_is_penalised():

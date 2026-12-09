@@ -1,7 +1,7 @@
 # Snapshot diff
 
-**Previous:** 2026-12-06T10:48:56Z (tool 0.1.0)  
-**Current:** 2026-12-08T12:05:09Z (tool 0.3.0)  
+**Previous:** 2026-12-06T10:48:56Z (tool 0.1.0, rescored with 0.4.0)  
+**Current:** 2026-12-08T12:05:09Z (tool 0.3.0, rescored with 0.4.0)  
 **Common domains:** 78 · **Added:** 0 · **Removed:** 0
 
 **Scope:** changes only. This compares the scored rows of two snapshots; it does not re-parse raw DNS answers. Share changes use only domains present in both snapshots, so a population change cannot masquerade as a posture change.
@@ -15,7 +15,7 @@
 | DKIM key found | 55/78 (71%; 95% CI 60–79%) | 55/78 (71%; 95% CI 60–79%) | 0 pp |
 | Usable MX | 73/78 (94%; 95% CI 86–97%) | 73/78 (94%; 95% CI 86–97%) | 0 pp |
 
-The mean rubric score moved from 73.7 to 73.7 (+0.0). The change column is arithmetic, not a significance test.
+The mean rubric score moved from 74.7 to 74.7 (+0.0). The change column is arithmetic, not a significance test.
 
 Across the common domains: **0 improved**, **0 regressed**, **0 changed without a score move**, and **78 unchanged**.
 
@@ -37,4 +37,4 @@ No DMARC or SPF policy transitions among the common domains.
 - DNS is point-in-time and resolver-dependent. A change can reflect a policy edit, a provider change, or resolver behaviour.
 - The intervals describe each share separately. The paired change is not given a significance test; read the transitions before treating a small move as settled.
 
-_Rendered by internet-observatory 0.3.0 from two records.json files._
+_Rendered by internet-observatory 0.4.0 from two records.json files._

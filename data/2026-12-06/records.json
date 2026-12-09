@@ -11,7 +11,8 @@
       "Universities",
       "Public administrations",
       "Critical services"
-    ]
+    ],
+    "rescored_with": "0.4.0"
   },
   "raw": {
     "MX adif.es": {
@@ -9894,7 +9895,7 @@
       "mx_count": 5,
       "null_mx": false,
       "errors": "",
-      "score": 78,
+      "score": 87,
       "grade": "B",
       "group": "Universities"
     },
@@ -9984,8 +9985,8 @@
       "mx_count": 5,
       "null_mx": false,
       "errors": "",
-      "score": 60,
-      "grade": "C",
+      "score": 93,
+      "grade": "A",
       "group": "Universities"
     },
     {
@@ -10074,8 +10075,8 @@
       "mx_count": 5,
       "null_mx": false,
       "errors": "",
-      "score": 48,
-      "grade": "D",
+      "score": 70,
+      "grade": "C",
       "group": "Universities"
     },
     {
@@ -10200,7 +10201,7 @@
       "mx_count": 1,
       "null_mx": false,
       "errors": "",
-      "score": 76,
+      "score": 87,
       "grade": "B",
       "group": "Universities"
     },

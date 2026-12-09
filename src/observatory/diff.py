@@ -75,6 +75,7 @@ def _meta(snapshot: dict[str, Any]) -> dict[str, Any]:
     return {
         "generated_at": meta.get("generated_at", ""),
         "tool_version": meta.get("tool_version", ""),
+        "scored_with": meta.get("rescored_with", ""),
         "endpoint": meta.get("endpoint", ""),
         "population_size": meta.get("population_size", len(snapshot.get("results", []))),
     }
@@ -350,8 +351,15 @@ def render_diff(diff: dict[str, Any]) -> str:
 
     lines.append("# Snapshot diff")
     lines.append("")
-    lines.append(f"**Previous:** {previous['generated_at']} (tool {previous['tool_version']})  ")
-    lines.append(f"**Current:** {current['generated_at']} (tool {current['tool_version']})  ")
+
+    def provenance(item: dict[str, Any]) -> str:
+        text = f"tool {item['tool_version']}"
+        if item.get("scored_with"):
+            text += f", rescored with {item['scored_with']}"
+        return text
+
+    lines.append(f"**Previous:** {previous['generated_at']} ({provenance(previous)})  ")
+    lines.append(f"**Current:** {current['generated_at']} ({provenance(current)})  ")
     lines.append(
         f"**Common domains:** {summary['common']} \u00b7 "
         f"**Added:** {summary['added']} \u00b7 **Removed:** {summary['removed']}"

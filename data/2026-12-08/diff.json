@@ -2,12 +2,14 @@
   "previous": {
     "generated_at": "2026-12-06T10:48:56Z",
     "tool_version": "0.1.0",
+    "scored_with": "0.4.0",
     "endpoint": "https://cloudflare-dns.com/dns-query",
     "population_size": 78
   },
   "current": {
     "generated_at": "2026-12-08T12:05:09Z",
     "tool_version": "0.3.0",
+    "scored_with": "0.4.0",
     "endpoint": "https://cloudflare-dns.com/dns-query",
     "population_size": 78
   },
@@ -103,8 +105,8 @@
     "regressed": 0,
     "neutral": 0,
     "unchanged": 78,
-    "mean_score_before": 73.7,
-    "mean_score_after": 73.7,
+    "mean_score_before": 74.7,
+    "mean_score_after": 74.7,
     "mean_score_delta": 0.0,
     "shares": {
       "dmarc_reject": {

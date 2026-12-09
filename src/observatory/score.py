@@ -45,16 +45,19 @@ def grade_for(score: int) -> str:
 
 
 def score_domain(record: dict[str, Any]) -> tuple[int, str]:
-    """Return ``(score, grade)`` for a collected domain record."""
+    """Return ``(score, grade)`` for a collected domain record.
+
+    ``dmarc_pct`` stays in the record as an observed value but does not change
+    the score. RFC 9989 (May 2026) removed the tag, and a conforming receiver
+    ignores it, so a published ``pct`` no longer describes partial enforcement.
+    """
     spf_policy = str(record["spf_policy"])
     dmarc_policy = str(record["dmarc_policy"])
 
     score = SPF_POINTS.get(spf_policy, 0)
     dmarc_points = DMARC_POINTS.get(dmarc_policy, 0)
     if dmarc_points and record["dmarc_present"]:
-        pct = int(record["dmarc_pct"])
-        dmarc_points = round(dmarc_points * pct / 100)
-    score += dmarc_points
+        score += dmarc_points
 
     if record["dkim_selectors"]:
         score += DKIM_REVOKED_POINTS if record["dkim_revoked"] else DKIM_POINTS

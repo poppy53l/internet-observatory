@@ -76,7 +76,9 @@ are kept. Both `NOERROR` with no answer (NODATA) and `NXDOMAIN` are treated as
 - Records are selected by the case-insensitive prefix `v=DMARC1`.
 - Tags are parsed as `key=value` pairs separated by `;`. `p=` is required; a
   record without a valid `p=` is `invalid`.
-- `pct=` defaults to 100 and is clamped to 0–100.
+- `pct=` defaults to 100 and is clamped to 0–100. It is recorded but does not
+  affect the score: RFC 9989 removed the tag in May 2026, and a conforming
+  receiver ignores it.
 - `rua` is recorded as a boolean: whether aggregate reporting is configured.
 
 ### DKIM
@@ -107,13 +109,19 @@ components in `results.csv` are the actual measurements.
 | DMARC | `quarantine` | 22 |
 | DMARC | `none` | 8 |
 | DMARC | `invalid`, `missing` | 0 |
-| DMARC | partial enforcement | scaled by `pct/100` |
 | DKIM | at least one key published | 25 |
 | DKIM | only revoked keys | 5 |
 | MX | usable MX present | 15 |
 | SPF | more than 10 DNS lookups | −5 |
 
 Grades: A ≥ 90, B ≥ 75, C ≥ 55, D ≥ 30, F < 30.
+
+The rubric can change, so it is versioned with the tool. `observatory rescore
+--snapshot DIR` reapplies the current rubric to an already-collected snapshot
+without querying DNS, and leaves the raw answers untouched. v0.4.0 removed the
+`pct` scaling that earlier releases applied; both committed snapshots were
+rescored with it, and the diff between them is unchanged because both use the
+same rubric.
 
 Why these weights: DMARC carries the most because it is the only signal that
 tells a receiver what to do with unauthenticated mail. SPF and DKIM are the
@@ -188,13 +196,6 @@ edited by hand.
    not remove selection bias. Nothing here estimates Spain as a whole.
 8. **Group sizes are small.** The public-administration group has eight domains,
    so its interval is wide. Group comparisons are descriptive.
-9. **`pct` is legacy.** RFC 9989 (May 2026) removed the `pct` tag; receivers that
-   implement it ignore the tag. The rubric still scales a domain's DMARC points
-   by a published `pct` (v0.3.0 behaviour), which understates enforcement for
-   four domains in this population, including `unileon.es` (`p=reject; pct=5`).
-   Policy labels and the `p=reject` share are unaffected, because they read the
-   `p=` value only. Correcting the rubric is a separate, versioned change, so
-   that these two snapshots stay comparable.
 
 ## 8. Citing a snapshot
 
